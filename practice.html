@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+</head>
+<body>
+
+<h2>Student Login</h2>
+<form id="login-form">
+  <input type="text" id="username" placeholder="Username" required>
+  <input type="password" id="password" placeholder="Password" required>
+  <button type="submit">Login</button>
+</form>
+
+<div id="grades" style="display:none;">
+  <h3>Your Grades</h3>
+  <p id="quarter1"></p>
+  <p id="quarter2"></p>
+  <p id="quarter3"></p>
+  <p id="quarter4"></p>
+</div>
+
+<script>
+  document.getElementById('login-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    const response = await fetch('YOUR_GOOGLE_APPS_SCRIPT_URL_HERE', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+
+    const data = await response.json();
+
+    if (data.status === 'success') {
+      document.getElementById('grades').style.display = 'block';
+      document.getElementById('quarter1').innerText = `Quarter 1: ${data.grades.quarter1}`;
+      document.getElementById('quarter2').innerText = `Quarter 2: ${data.grades.quarter2}`;
+      document.getElementById('quarter3').innerText = `Quarter 3: ${data.grades.quarter3}`;
+      document.getElementById('quarter4').innerText = `Quarter 4: ${data.grades.quarter4}`;
+    } else {
+      alert(data.message);
+    }
+  });
+</script>
+
+</body>
+</html>
